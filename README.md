@@ -103,6 +103,6 @@ python -m venv .venv && .venv/bin/pip install -e '.[test]'
 
 ## License
 
-Not yet chosen; it will be before this repository is made public.
+Apache License 2.0; see LICENSE and NOTICE.
 
 Not investment advice.
