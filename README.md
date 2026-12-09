@@ -45,6 +45,34 @@ def weights(prices):
 works. Take a second argument to get `data.open`, `data.high`, `data.low` and
 `data.volume` as well. The file runs as your own code, unsandboxed.
 
+## What a run looks like
+
+The names test from above, run on 8 December 2026:
+
+```text
+$ edgecheck names NVDA AAPL MSFT --start 2023-01-03 --end 2025-12-31
+edgecheck: names test, uniform placebo, 50 draws, seed 1
+Window 2023-01-03 to 2025-12-31, costs 5 bps per trade
+
+Your names (3): NVDA AAPL MSFT
+  Sharpe 1.85   annual return 62.7%   max drawdown -29.1%   752 sessions
+
+The same equal-weight holding on random members of the S&P 500 on 2023-01-03 (pool of 475 names):
+  median Sharpe 0.50   10th to 90th percentile 0.04 to 1.23
+  placebo runs at or above yours: 0 of 50
+  Sharpe kept on other names: 27% (holds at 65% or more)
+
+VERDICT: FAILS. On other names it keeps 27% of its Sharpe ratio (needs 65%): the result depends on the names.
+
+Notes:
+  - 26 of 504 members on the start date have too little price data to be drawn (most no longer trade), so the pool leans toward survivors.
+  - The names test holds each name equally and never trades. It asks only how unusual the names are, not whether any rule works.
+```
+
+Holding those three stocks looked like skill. Fifty random baskets from the
+same index on the same day kept about a quarter of it. Your numbers will
+differ a little as Yahoo and Wikipedia revise their data.
+
 ## The verdict
 
 | Verdict | Meaning |
