@@ -111,8 +111,13 @@ def wikipedia_index(max_age_days: float = 7) -> tuple[dict[str, str], pd.DataFra
     """Today's members with sectors, and the change history; cached."""
     path = cache_dir() / "sp500_wikipedia.pkl"
     if path.exists() and time.time() - path.stat().st_mtime < max_age_days * 86400:
-        with path.open("rb") as f:
-            return pickle.load(f)
+        try:
+            with path.open("rb") as f:
+                return pickle.load(f)
+        except Exception:
+            # A cache written under another pandas version may not load:
+            # fetch it again rather than fail.
+            pass
     cons = pd.read_html(io.StringIO(_get(CONSTITUENTS_URL)), attrs={"id": "constituents"})[0]
     tables = pd.read_html(io.StringIO(_get(CHANGES_URL)))
     changes = next(t for t in tables if isinstance(t.columns, pd.MultiIndex)
